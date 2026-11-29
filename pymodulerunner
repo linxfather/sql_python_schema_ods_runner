@@ -1,0 +1,26 @@
+#!/usr/bin/python3
+
+import sys
+from importlib.util import spec_from_file_location, module_from_spec
+from pathlib import Path
+
+def load_module_from_path(path):
+    path = Path(path).resolve()
+    module_name = path.stem
+
+    spec = spec_from_file_location(module_name, path)
+    if (spec is None) or (spec.loader is None):
+        raise ImportError(f"Err: cant load: {path}")
+
+    module = module_from_spec(spec)
+    sys.modules[module_name] = module
+    spec.loader.exec_module(module)
+    return module
+
+if __name__ == "__main__":
+    if len(sys.argv) >= 2:
+        mod = load_module_from_path(sys.argv[1])
+    else:
+        print("HELP:")
+        print("pymodulerunner <path/to/pythonfile.py> <args_any_count> ...")
+        print(":")
