@@ -1,3 +1,7 @@
 #TODO
 /dev
+/devtest
 /.venv
+/logs
+__pycache__
+
