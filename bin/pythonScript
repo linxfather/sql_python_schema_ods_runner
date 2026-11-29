@@ -11,11 +11,13 @@ if [ -z "$arg1" ]; then
     echo "bin/pythonScript pip_install"
     echo ":"
     echo "OTHER:"
-    echo "python3 -m venv .venv"
-    echo "source .venv/bin/activate"
-    echo "deactivate"
+    echo "python3 -m venv .venv -- init venv"
+    echo "source .venv/bin/activate -- enter to venv"
+    echo "python3 src/app.py -- example to run as File"
+    echo "python3 -m src.app -- example to run as Module"
+    echo "deactivate -- exit from venv"
     echo "pip list"
-    echo "pip install pyexcel-ods3 -- as example" 
+    echo "pip install pyexcel-ods3 -- as example to install"
     exit
 fi
 if [ "$arg1" = "init_venv" ]; then 
