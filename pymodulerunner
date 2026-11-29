@@ -1,6 +1,7 @@
 #!/usr/bin/python3
 
 import sys
+import os
 from importlib.util import spec_from_file_location, module_from_spec
 from pathlib import Path
 
@@ -17,7 +18,15 @@ def load_module_from_path(path):
     spec.loader.exec_module(module)
     return module
 
+def is_venv_env() -> bool:
+    return os.environ.get("VIRTUAL_ENV") is not None
+
 if __name__ == "__main__":
+    if not is_venv_env():
+        print("ERROR: .venv not activated")
+        print('Please run "source .venv/bin/activate"')
+        sys.exit()
+
     if len(sys.argv) >= 2:
         mod = load_module_from_path(sys.argv[1])
     else:
