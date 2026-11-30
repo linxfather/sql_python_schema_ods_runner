@@ -1,7 +1,13 @@
 import json
 
+# arg1 = sys.argv[1] if len(sys.argv) > 1 else None
+# arg2 = sys.argv[2] if len(sys.argv) > 2 else None
+
 def list_has(l, index):
-    return isinstance(l, list) and len(l) > index 
+    return isinstance(l, list) and len(l) > index
+
+def while_list_has(l: list, index):
+    return len(l) > index
 
 def list2d_has(l, i, j):
     if list_has(l, i):
