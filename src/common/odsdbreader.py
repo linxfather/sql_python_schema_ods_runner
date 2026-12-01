@@ -1,10 +1,13 @@
-import pyexcel_ods3 as ods
 import re
-from src.common.utils import *
+import pyexcel_ods3 as ods
+
+from src.common.utils import (
+    list2d_at, list_at, list_not_empty,
+    str_not_empty, str_empty,
+)
 
 def read_odsdata_from_file(filepath: str):
     return ods.get_data(filepath)
-
 
 def odsdata_get_valid_dbname(col_value):
     if isinstance(col_value, str):
@@ -12,7 +15,6 @@ def odsdata_get_valid_dbname(col_value):
         if bool(re.fullmatch(r'\w{2,64}', value)):
             return value
     return None
-
 
 def odsdata_parse_table(pagedata, y, x) -> dict:
     result = {
@@ -45,7 +47,6 @@ def odsdata_parse_table(pagedata, y, x) -> dict:
     result['is_valid'] = list_not_empty(result['cols'])
     return result
 
-
 def odsdata_parse_databases(odsdata) -> dict:
     result = {}
     mode_find_db = 1
@@ -71,10 +72,10 @@ def odsdata_parse_databases(odsdata) -> dict:
                             mode = mode_find_table
                             break
                 elif mode == mode_find_table:
-                    if col == 'TABLE':
+                    if col == 'TABLE' and current_db:
                         table = odsdata_parse_table(page_data, y, x)
                         if table['is_valid']:
-                            current_db['tables'].append(table)
+                            current_db['tables'].append(table) # pylint: disable=unsubscriptable-object
                     elif col == 'DATABASE':
                         mode = mode_find_db
                         if current_db:
