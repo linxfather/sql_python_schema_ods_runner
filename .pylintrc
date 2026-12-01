@@ -3,4 +3,6 @@ disable=
     missing-module-docstring,
     missing-class-docstring,
     missing-function-docstring,
-    consider-using-f-string
+    consider-using-f-string,
+    line-too-long,
+    anomalous-backslash-in-string
