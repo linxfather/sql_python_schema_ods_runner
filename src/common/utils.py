@@ -22,7 +22,7 @@ def list2d_at(l: list, i, j, default_value = None):
     return default_value
 
 def list_not_empty(l):
-    return isinstance(l, list) and len(l) > 0 
+    return isinstance(l, list) and len(l) > 0
 
 def str_not_empty(s):
     return isinstance(s, str) and len(s) > 0
@@ -42,6 +42,6 @@ def json_dict(data_str) -> dict:
             result = json.loads(data_str)
             if isinstance(result, dict):
                 return result
-        except json.JSONDecodeError as e:
+        except json.JSONDecodeError:
             return {}
     return {}

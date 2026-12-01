@@ -1,4 +1,4 @@
-from src.common.filelogger import createLogger
+from src.common.filelogger import create_logger
 
-loggerMain = createLogger('Main')
-loggerError = createLogger('Error')
+logger_main = create_logger('Main')
+logger_error = create_logger('Error')

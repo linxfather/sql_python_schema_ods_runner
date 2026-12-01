@@ -1,7 +1,7 @@
 import logging
 import sys
 
-def createLogger(name: str) -> logging.Logger:
+def create_logger(name: str) -> logging.Logger:
     logger = logging.getLogger(name)
     logger.propagate = False
     logger.setLevel(logging.INFO)
@@ -17,6 +17,3 @@ def createLogger(name: str) -> logging.Logger:
     console_handler.setFormatter(formatter)
     logger.addHandler(console_handler)
     return logger
-
-
-
