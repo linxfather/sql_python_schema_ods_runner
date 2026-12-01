@@ -1,7 +1,7 @@
 import sys
 import os
-from src.common.utils import *
-from src.common.odsdbreader import *
+from src.common.utils import json_str
+from src.common.odsdbreader import read_odsdata_from_file, odsdata_parse_databases
 
 arg1 = sys.argv[1] if len(sys.argv) > 1 else ''
 arg2 = sys.argv[2] if len(sys.argv) > 2 else ''
