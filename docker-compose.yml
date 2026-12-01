@@ -1,0 +1,12 @@
+services:
+  postgres:
+    image: postgres:17-alpine
+    container_name: sqlodspy_postgres
+    environment:
+      POSTGRES_USER: admin1
+      POSTGRES_PASSWORD: admin1_password
+    ports:
+      - "127.0.0.1:5432:5432"
+# TODO
+# volumes:
+# - ./docker_volumes/postgres_data:/var/lib/postgresql/data
