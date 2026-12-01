@@ -6,9 +6,6 @@ import json
 def list_has(l, index):
     return isinstance(l, list) and len(l) > index
 
-def while_list_has(l: list, index):
-    return len(l) > index
-
 def list2d_has(l, i, j):
     if list_has(l, i):
         return list_has(l[i], j)
@@ -37,3 +34,14 @@ def json_str(data) -> str:
     if isinstance(data, list) or isinstance(data, dict):
         return json.dumps(data, indent=2)
     return '{}'
+
+def json_dict(data_str) -> dict:
+    result = None
+    if isinstance(data_str, str):
+        try:
+            result = json.loads(data_str)
+            if isinstance(result, dict):
+                return result
+        except json.JSONDecodeError as e:
+            return {}
+    return {}
