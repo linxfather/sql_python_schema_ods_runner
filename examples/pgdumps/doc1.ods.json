@@ -1,0 +1,235 @@
+{
+  "Sheet1": {
+    "db_airline": {
+      "name": "db_airline",
+      "tables": [
+        {
+          "is_valid": true,
+          "name": "trip",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL"
+            },
+            {
+              "index": "",
+              "name": "company",
+              "type": "VARCHAR"
+            },
+            {
+              "index": "",
+              "name": "plane",
+              "type": "VARCHAR"
+            },
+            {
+              "index": "",
+              "name": "town_form",
+              "type": "VARCHAR"
+            },
+            {
+              "index": "",
+              "name": "town_to",
+              "type": "VARCHAR"
+            },
+            {
+              "index": "",
+              "name": "time_out",
+              "type": "TIMESTAMP"
+            },
+            {
+              "index": "",
+              "name": "time_in",
+              "type": "TIMESTAMP"
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "pass_in_trip",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL"
+            },
+            {
+              "index": "",
+              "name": "trip",
+              "type": "INT"
+            },
+            {
+              "index": "",
+              "name": "passenger",
+              "type": "INT"
+            },
+            {
+              "index": "",
+              "name": "place",
+              "type": "VARCHAR"
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "passenger",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL"
+            },
+            {
+              "index": "",
+              "name": "name",
+              "type": "VARCHAR"
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "company",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL"
+            },
+            {
+              "index": "",
+              "name": "name",
+              "type": "VARCHAR"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "Sheet2": {
+    "db_sales_management": {
+      "name": "db_sales_management",
+      "tables": [
+        {
+          "is_valid": true,
+          "name": "departments",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL"
+            },
+            {
+              "index": "",
+              "name": "name",
+              "type": "VARCHAR"
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "employees",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL"
+            },
+            {
+              "index": "",
+              "name": "name",
+              "type": "VARCHAR"
+            },
+            {
+              "index": "",
+              "name": "department_id",
+              "type": "INT"
+            },
+            {
+              "index": "",
+              "name": "manager_id",
+              "type": "INT"
+            },
+            {
+              "index": "",
+              "name": "salary",
+              "type": "DECIMAL(10, 2)"
+            },
+            {
+              "index": "",
+              "name": "hired_at",
+              "type": "TIMESTAMP"
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "logins",
+          "cols": [
+            {
+              "index": "",
+              "name": "user_id",
+              "type": "INT"
+            },
+            {
+              "index": "",
+              "name": "logged_at",
+              "type": "TIMESTAMP"
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "customers",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL"
+            },
+            {
+              "index": "",
+              "name": "name",
+              "type": "VARCHAR"
+            },
+            {
+              "index": "",
+              "name": "registered_at",
+              "type": "TIMESTAMP"
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "orders",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL"
+            },
+            {
+              "index": "",
+              "name": "customer_id",
+              "type": "INT"
+            },
+            {
+              "index": "",
+              "name": "employee_id",
+              "type": "INT"
+            },
+            {
+              "index": "",
+              "name": "amount",
+              "type": "DECIMAL(10, 2)"
+            },
+            {
+              "index": "",
+              "name": "created_at",
+              "type": "TIMESTAMP"
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
