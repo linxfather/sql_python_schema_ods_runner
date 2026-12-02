@@ -50,8 +50,8 @@ CREATE TABLE IF NOT EXISTS orders (
 - Go to the project directory
 - `chmod +x bin/pythonScript`
 - `bin/pythonScript init_venv`
-- `bin/pythonScript pip_install`
 - `source .venv/bin/activate`
+- `bin/pythonScript pip_install`
 
 ## Run an example
 
