@@ -32,11 +32,13 @@ def odsdata_parse_table(pagedata, y, x) -> dict:
         col_index = list_at(row, x, default_value='')
         col_name = list_at(row, x+1, default_value='')
         col_type = list_at(row, x+2, default_value='')
+        col_relation = list_at(row, x+3, default_value='')
         if str_not_empty(col_name) and str_not_empty(col_type):
             result['cols'].append({
                 'index': col_index,
                 'name': col_name,
-                'type': col_type
+                'type': col_type,
+                'relation': col_relation
             })
         if (str_empty(col_name) or
             re.match(r_is_stopword, col_index) or
