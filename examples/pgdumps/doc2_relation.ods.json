@@ -1,0 +1,272 @@
+{
+  "Sheet1": {
+    "db_company": {
+      "name": "db_company",
+      "tables": [
+        {
+          "is_valid": true,
+          "name": "company",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "company_id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "company_name",
+              "type": "VARCHAR",
+              "relation": ""
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "contract",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "contract_id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "contract_number",
+              "type": "VARCHAR",
+              "relation": ""
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "company_contract",
+          "cols": [
+            {
+              "index": "INDEX",
+              "name": "company_id",
+              "type": "INT",
+              "relation": "M:O:DEL(company.company_id)"
+            },
+            {
+              "index": "INDEX",
+              "name": "contract_id",
+              "type": "INT",
+              "relation": "M:O:DEL(contract.contract_id)"
+            }
+          ]
+        }
+      ]
+    },
+    "db_school": {
+      "name": "db_school",
+      "tables": [
+        {
+          "is_valid": true,
+          "name": "schedule",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "date",
+              "type": "DATE",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "class",
+              "type": "INT",
+              "relation": "M:O:NULL(class.id)"
+            },
+            {
+              "index": "",
+              "name": "number_pair",
+              "type": "INT",
+              "relation": "M:O:NULL(timepair.id)"
+            },
+            {
+              "index": "",
+              "name": "teacher",
+              "type": "INT",
+              "relation": "M:O:NULL(teacher.id)"
+            },
+            {
+              "index": "",
+              "name": "subject",
+              "type": "INT",
+              "relation": "M:O:NULL(subject.id)"
+            },
+            {
+              "index": "",
+              "name": "classroom",
+              "type": "INT",
+              "relation": ""
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "class",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "name",
+              "type": "VARCHAR",
+              "relation": ""
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "timepair",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "start_pair",
+              "type": "TIME",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "end_pair",
+              "type": "TIME",
+              "relation": ""
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "student_in_class",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "class",
+              "type": "INT",
+              "relation": "M:O:NULL(class.id)"
+            },
+            {
+              "index": "",
+              "name": "student",
+              "type": "INT",
+              "relation": "M:O:NULL(student.id)"
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "teacher",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "first_name",
+              "type": "VARCHAR",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "middle_name",
+              "type": "VARCHAR",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "last_name",
+              "type": "VARCHAR",
+              "relation": ""
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "student",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "first_name",
+              "type": "VARCHAR",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "middle_name",
+              "type": "VARCHAR",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "last_name",
+              "type": "VARCHAR",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "birthday",
+              "type": "DATE",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "address",
+              "type": "VARCHAR",
+              "relation": ""
+            }
+          ]
+        },
+        {
+          "is_valid": true,
+          "name": "subject",
+          "cols": [
+            {
+              "index": "PK",
+              "name": "id",
+              "type": "SERIAL",
+              "relation": ""
+            },
+            {
+              "index": "",
+              "name": "name",
+              "type": "VARCHAR",
+              "relation": ""
+            }
+          ]
+        }
+      ]
+    }
+  }
+}
