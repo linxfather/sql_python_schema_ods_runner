@@ -4,5 +4,6 @@ disable=
     missing-class-docstring,
     missing-function-docstring,
     consider-using-f-string,
+    duplicate-string-formatting-argument,
     line-too-long,
-    anomalous-backslash-in-string
+    anomalous-backslash-in-string,
